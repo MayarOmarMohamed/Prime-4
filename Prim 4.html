@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime 4 - First Term 2026 | Mayar</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .header h1 { color: #667eea; font-size: 2.2em; margin-bottom: 10px; }
+        .header h2 { color: #764ba2; font-size: 1.3em; }
+        .timer {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.5em;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        .quiz-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            display: none;
+        }
+        .quiz-section.active { display: block; }
+        .section-title {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            font-size: 1.3em;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .question {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-right: 4px solid #667eea;
+        }
+        .question-text {
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .option:hover { border-color: #667eea; background: #f0f3ff; }
+        .option.selected { border-color: #667eea; background: #e8ecff; }
+        .option.correct { border-color: #28a745; background: #d4edda; }
+        .option.wrong { border-color: #dc3545; background: #f8d7da; }
+        .option-letter {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #667eea;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 10px 5px;
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(102,126,234,0.4); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .progress-bar {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+        .result-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: none;
+        }
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            color: white;
+            font-size: 3em;
+            font-weight: bold;
+        }
+        .feedback { font-size: 1.2em; margin: 15px 0; padding: 15px; border-radius: 15px; }
+        .feedback.excellent { background: #d4edda; color: #155724; }
+        .feedback.good { background: #fff3cd; color: #856404; }
+        .feedback.needs-work { background: #f8d7da; color: #721c24; }
+        .start-screen {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .start-screen p { font-size: 1.1em; color: #555; margin: 15px 0; line-height: 1.8; }
+        .vocab-flash {
+            background: #f0f3ff;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 10px 0;
+            border: 2px solid #667eea;
+        }
+        .vocab-flash .word { font-size: 1.3em; color: #667eea; font-weight: bold; }
+        .vocab-flash .meaning { font-size: 1.1em; color: #333; margin-top: 5px; }
+        .match-item {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 8px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .match-item:hover { border-color: #667eea; }
+        .match-item.matched { background: #d4edda; border-color: #28a745; }
+        .fill-blank input {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-size: 1em;
+            width: 200px;
+            text-align: center;
+        }
+        .fill-blank input:focus { border-color: #667eea; outline: none; }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .tab {
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .tab.active { background: #667eea; color: white; }
+        .tab:hover { background: #667eea; color: white; }
+        .grammar-box {
+            background: #fff8e1;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            border-right: 4px solid #ffc107;
+        }
+        .grammar-box h2 { color: #f57c00; margin-bottom: 10px; font-size: 1.4em; }
+        .grammar-box h3 { color: #333; margin: 10px 0; font-size: 1.1em; }
+        .grammar-box h4 { color: #667eea; margin: 10px 0; font-size: 1em; }
+        .grammar-box p { color: #333; line-height: 1.8; font-size: 1.1em; }
+        .grammar-box ul { margin: 10px 20px; line-height: 2; }
+        .grammar-box li { color: #333; }
+        
+        /* Tables Styling */
+        .verb-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95em;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .verb-table thead {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        .verb-table th {
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .verb-table td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .verb-table tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        .verb-table tbody tr:hover {
+            background: #e8ecff;
+        }
+        .verb-table .highlight {
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        /* Vocab Cards */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .vocab-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+        .vocab-card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .vocab-card .english {
+            font-size: 1.4em;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .vocab-card .fusha {
+            font-size: 1.1em;
+            color: #28a745;
+            margin-bottom: 5px;
+        }
+        .vocab-card .amiya {
+            font-size: 1em;
+            color: #ff6b6b;
+            font-style: italic;
+        }
+        .vocab-card .emoji {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .pulse { animation: pulse 2s infinite; }
+        .hidden { display: none; }
+        .show-answer {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+        .answer-text {
+            display: none;
+            background: #d4edda;
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 10px;
+            color: #155724;
+        }
+        .grammar-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .grammar-nav-btn {
+            background: white;
+            border: 2px solid #ffc107;
+            color: #f57c00;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95em;
+        }
+        .grammar-nav-btn.active, .grammar-nav-btn:hover {
+            background: #ffc107;
+            color: white;
+        }
+        .grammar-content {
+            display: none;
+        }
+        .grammar-content.active {
+            display: block;
+        }
+    </style>
+  </head>
+  <body>
+     <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎓 Prime 4 - First Term 2026</h1>
+            <h2>Mayar</h2>
+            <div class="timer" id="timer">⏱️ 00:00</div>
+        </div>
+        
+        <!-- Start Screen -->
+        <div class="start-screen" id="startScreen">
+            <h2 style="color: #667eea; margin-bottom: 20px;">هلا ولله ! </h2>
+            <p>📚 عارف إنك مش بتحب/ي الإنجيليزي بس </p>
+            <p>📝إحنا شبه هنلعب </p>
+            <p>⏱️ بس لعبه للكبار </p>
+            <p>🎯 يلا بينا </p>
+            <button class="btn pulse" onclick="startQuiz()" style="margin-top: 20px; font-size: 1.3em;">🚀 Start the Exam</button>
+            <br><br>
+            <button class="btn" onclick="showVocabMode()" style="background: #28a745;">📖 Vocabulary Mode</button>
+            <button class="btn" onclick="showGrammarMode()" style="background: #ff6b6b;">✏️ Grammar Mode</button>
+        </div>
+        
+        <!-- Vocabulary Mode -->
+        <div class="quiz-section" id="vocabMode">
+            <div class="section-title">📖 الكلمات اللي بتكرهك في حياتك 😁</div>
+            <div class="tabs">
+                <div class="tab active" onclick="showVocabTab('unit1')">الوحدة 1 - الحواس</div>
+                <div class="tab" onclick="showVocabTab('unit2')">الوحدة 2 - المجتمع</div>
+                <div class="tab" onclick="showVocabTab('unit2l3')">الوحدة 2 - الثقافة</div>
+                <div class="tab" onclick="showVocabTab('unit2l4')">الوحدة 2 - اليوميات</div>
+            </div>
+            <div id="vocabContent"></div>
+            <button class="btn" onclick="backToStart()">🔙 رجوع</button>
+        </div>
+        
+        <!-- Grammar Mode -->
+        <div class="quiz-section" id="grammarMode">
+            <div class="section-title">✏️ الجرامر البيكرهك 😁</div>
+            
+            <div class="grammar-nav">
+                <div class="grammar-nav-btn active" onclick="showGrammarTab('present')">Present Simple</div>
+                <div class="grammar-nav-btn" onclick="showGrammarTab('wh')">Wh- Questions</div>
+                <div class="grammar-nav-btn" onclick="showGrammarTab('prefixes')">السواابق</div>
+                <div class="grammar-nav-btn" onclick="showGrammarTab('sequence')">كلمات التسلسل</div>
+                <div class="grammar-nav-btn" onclick="showGrammarTab('verbs')">الأفعال الشاذة</div>
+                <div class="grammar-nav-btn" onclick="showGrammarTab('pronunciation')">النطق</div>
+            </div>
+            
+            <!-- Present Simple -->
+            <div class="grammar-content active" id="grammar-present">
+                <div class="grammar-box">
+                    <h2>📌 Present Simple - المضارع البسيط (المثبت)</h2>
+                    <p><strong>القاعدة:</strong> الفاعل + الفعل الأساسي (+s/es لو الفاعل مفرد)</p>
+                    <h3>🎯 إمتى بنستخدمه؟</h3>
+                    <ul>
+                        <li>العادات اليومية (روتينك اللي بتعمله كل يوم)</li>
+                        <li>الحقائق العامة (حاجات ثابتة ومش بتتغير)</li>
+                    </ul>
+                    <h3>✅ أمثلة:</h3>
+                    <p>• She <span class="highlight">wakes</span> up early. (هي بتصحى بدري)</p>
+                    <p>• I <span class="highlight">wake</span> up early. (أنا بصحى بدري)</p>
+                    <p>• They <span class="highlight">play</span> football every day. (هم بيلعبوا كورة كل يوم)</p>
+                    <h4>💡 ملاحظة مهمة: لو الفاعل he/she/it بنحط s على الفعل، بس لو I/you/we/what بنسيب الفعل زي ما هو</h4>
+                </div>
+                
+                <div class="grammar-box">
+                    <h2>📌 Present Simple Negative - المضارع البسيط (المنفي)</h2>
+                    <p><strong>القاعدة:</strong> الفاعل + don't/doesn't + الفعل في المصدر</p>
+                    <h3>✅ أمثلة:</h3>
+                    <p>• She <span class="highlight">doesn't eat</span> too many sweets. (هي ما بتكلش حلو كتير)</p>
+                    <p>• I <span class="highlight">don't meet</span> my friends. (أنا ما بشوفش صحابي)</p>
+                    <p>• They <span class="highlight">don't play</span> in the street. (هم ما بيلعبوش في الشارع)</p>
+                    <h4>⚠️ ملاحظة حلوة: doesn't مع المفرد (he/she/it) و don't مع الباقي</h4>
+                    <h4>🎯 ومتنساش: الفعل يرجع لأصله في المنفي، ما تحطش s!</h4>
+                </div>
+                
+                <div class="grammar-box">
+                    <h2>📌 Present Simple Question - المضارع البسيط (السؤال)</h2>
+                    <p><strong>القاعدة:</strong> Do/Does + الفاعل + الفعل في المصدر؟</p>
+                    <h3>✅ أمثلة:</h3>
+                    <p>• <span class="highlight">Does</span> Sarah help her mother? (سارة بتساعد مامتها؟)</p>
+                    <p>• <span class="highlight">Do</span> you wake up early? (انت بتصحى بدري؟)</p>
+                    <p>• <span class="highlight">Does</span> he play sports? (هو بيلعب رياضة؟)</p>
+                    <h4>⚠️ ملاحظة ذهبية: Does مع المفرد، Do مع الباقي، والفعل يرجع لأصله!</h4>
+                </div>
+            </div>
+            
+            <!-- Wh- Questions -->
+            <div class="grammar-content" id="grammar-wh">
+                <div class="grammar-box">
+                    <h2>📌 Wh- Questions - أسئلة الاستفهام</h2>
+                    <p><strong>القاعدة:</strong> كلمة الاستفهام + Do/Does + الفاعل + الفعل في المصدر؟</p>
+                    
+                    <table class="verb-table">
+                        <thead>
+                            <tr>
+                                <th>الكلمة</th>
+                                <th>معناها بالفصحى</th>
+                                <th>معناها بالعامية</th>
+                                <th>مثال</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="highlight">What</td>
+                                <td>ما / ماذا</td>
+                                <td>إيه / ايه</td>
+                                <td>What does she eat? (هي بتاكل إيه؟)</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">When</td>
+                                <td>متى</td>
+                                <td>إمتى / امتى</td>
+                                <td>When does she go? (هي بتروح إمتى؟)</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">Where</td>
+                                <td>أين</td>
+                                <td>فين</td>
+                                <td>Where do you play? (بت لعب فين؟)</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">Who</td>
+                                <td>من</td>
+                                <td>مين</td>
+                                <td>Who helps you? (مين بيساعدك؟)</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">Why</td>
+                                <td>لماذا</td>
+                                <td>ليه</td>
+                                <td>Why does she cry? (هي بتعيط ليه؟)</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">How</td>
+                                <td>كيف</td>
+                                <td>إزاي / ازاي</td>
+                                <td>How do you go? (بتروح إزاي؟)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>✅ أمثلة على أسئلة كاملة:</h3>
+                    <p>• <span class="highlight">What</span> does Sarah eat for breakfast? → She eats eggs. (سارة بتاكل إيه في الفطار؟ → بتاكل بيض)</p>
+                    <p>• <span class="highlight">When</span> does she go to bed? → At 8:30 p.m. (بتنام إمتى؟ → الساعة 8:30 بالليل)</p>
+                    <p>• <span class="highlight">Where</span> does she do exercises? → In the garden. (بتتمرن فين؟ → في الجنينة)</p>
+                </div>
+            </div>
+            
+            <!-- Prefixes -->
+            <div class="grammar-content" id="grammar-prefixes">
+                <div class="grammar-box">
+                    <h2>📌 Prefixes - السواابق (عكس الكلمة)</h2>
+                    <p><strong>إيه هي؟</strong> حروف بنحطها في أول الكلمة عشان نغير معناها للعكس</p>
+                    
+                    <table class="verb-table">
+                        <thead>
+                            <tr>
+                                <th>السابقة</th>
+                                <th>معناها</th>
+                                <th>متى نستخدمها</th>
+                                <th>مثال</th>
+                                <th>العكس</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="highlight">dis-</td>
+                                <td>لأ / عكس</td>
+                                <td>معظم الكلمات</td>
+                                <td>appear (يظهر)</td>
+                                <td>disappear (يختفي)</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">il-</td>
+                                <td>غير</td>
+                                <td>قبل حرف L</td>
+                                <td>legal (قانوني)</td>
+                                <td>illegal (غير قانوني)</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">ir-</td>
+                                <td>غير</td>
+                                <td>قبل حرف R</td>
+                                <td>responsible (مسؤول)</td>
+                                <td>irresponsible (غير مسؤول)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>✅ أمثلة إضافية:</h3>
+                    <p>• honest (أمين) → <span class="highlight">dishonest</span> (غير أمين / مش أمين)</p>
+                    <p>• logical (منطقي) → <span class="highlight">illogical</span> (غير منطقي / مش منطقي)</p>
+                    <p>• relevant (مناسب) → <span class="highlight">irrelevant</span> (غير مناسب / ملوش لازمة)</p>
+                </div>
+            </div>
+            
+            <!-- Sequence Words -->
+            <div class="grammar-content" id="grammar-sequence">
+                <div class="grammar-box">
+                    <h2>📌 Sequence Words - كلمات التسلسل</h2>
+                    <p><strong>إيه هي؟</strong> كلمات بنستخدمها عشان نرتب الأحداث من الأول للآخر</p>
+                    
+                    <table class="verb-table">
+                        <thead>
+                            <tr>
+                                <th>الكلمة</th>
+                                <th>معناها بالفصحى</th>
+                                <th>معناها بالعامية</th>
+                                <th>الترتيب</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="highlight">First</td>
+                                <td>أولاً</td>
+                                <td>أول حاجة / في الأول</td>
+                                <td>1️⃣ البداية</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">Next</td>
+                                <td>التالي</td>
+                                <td>بعدين / اللي جاي</td>
+                                <td>2️⃣ الخطوة اللي وراها</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">Then</td>
+                                <td>ثم</td>
+                                <td>كمان / بعد كده</td>
+                                <td>3️⃣ الخطوة الثالثة</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">After that</td>
+                                <td>بعد ذلك</td>
+                                <td>بعد إيه / بعد كده</td>
+                                <td>4️⃣ الخطوة الرابعة</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">Finally</td>
+                                <td>أخيراً</td>
+                                <td>في الآخر / أخيراً</td>
+                                <td>5️⃣ النهاية</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>✅ مثال على استخدامها:</h3>
+                    <p>• <span class="highlight">First</span>, I wake up. (أول حاجة، بصحى من النوم)</p>
+                    <p>• <span class="highlight">Next</span>, I brush my teeth. (بعدين، بفرش أسناني)</p>
+                    <p>• <span class="highlight">Then</span>, I have breakfast. (كمان، بفطر)</p>
+                    <p>• <span class="highlight">After that</span>, I go to school. (بعد كده، بروح المدرسة)</p>
+                    <p>• <span class="highlight">Finally</span>, I go to bed. (في الآخر، بنام)</p>
+                </div>
+            </div>
+            
+            <!-- Irregular Verbs -->
+            <div class="grammar-content" id="grammar-verbs">
+                <div class="grammar-box">
+                    <h2>📌 Irregular Verbs - الأفعال الشاذة (اللي مش بتتبع القواعد)</h2>
+                    <p><strong>ليه شاذة؟</strong> عشان الماضي والتصريف الثالث بتاعهم مش بنضيف عليهم ed زي الأفعال العادية</p>
+                    
+                    <h3>🎯 الوحدة الأولى - The Five Senses</h3>
+                    <table class="verb-table">
+                        <thead>
+                            <tr>
+                                <th>الفعل (المصدر)</th>
+                                <th>الماضي</th>
+                                <th>التصريف الثالث</th>
+                                <th>معناه بالعامية</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="highlight">learn</td>
+                                <td>learnt</td>
+                                <td>learnt</td>
+                                <td>يتعلم</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">see</td>
+                                <td>saw</td>
+                                <td>seen</td>
+                                <td>يشوف</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">hear</td>
+                                <td>heard</td>
+                                <td>heard</td>
+                                <td>يسمع</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">smell</td>
+                                <td>smelt</td>
+                                <td>smelt</td>
+                                <td>يشم</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">know</td>
+                                <td>knew</td>
+                                <td>known</td>
+                                <td>يعرف</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>🎯 الوحدة الأولى - Healthy Habits (العادات الصحية)</h3>
+                    <table class="verb-table">
+                        <thead>
+                            <tr>
+                                <th>الفعل (المصدر)</th>
+                                <th>الماضي</th>
+                                <th>التصريف الثالث</th>
+                                <th>معناه بالعامية</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="highlight">wake up</td>
+                                <td>woke up</td>
+                                <td>woken up</td>
+                                <td>يصحى من النوم</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">do / does</td>
+                                <td>did</td>
+                                <td>done</td>
+                                <td>يعمل</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">eat</td>
+                                <td>ate</td>
+                                <td>eaten</td>
+                                <td>ياكل</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">drink</td>
+                                <td>drank</td>
+                                <td>drunk</td>
+                                <td>يشرب</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">grow</td>
+                                <td>grew</td>
+                                <td>grown</td>
+                                <td>يزرع / ينمو</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">give</td>
+                                <td>gave</td>
+                                <td>given</td>
+                                <td>يدي / يعطي</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">take</td>
+                                <td>took</td>
+                                <td>taken</td>
+                                <td>ياخد</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>🎯 الوحدة الأولى - Story Time (حكاية جحا)</h3>
+                    <table class="verb-table">
+                        <thead>
+                            <tr>
+                                <th>الفعل (المصدر)</th>
+                                <th>الماضي</th>
+                                <th>التصريف الثالث</th>
+                                <th>معناه بالعامية</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="highlight">feel</td>
+                                <td>felt</td>
+                                <td>felt</td>
+                                <td>يحس / يشعر</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">sit</td>
+                                <td>sat</td>
+                                <td>sat</td>
+                                <td>يقعد</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">shake</td>
+                                <td>shook</td>
+                                <td>shaken</td>
+                                <td>يهز</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">pay</td>
+                                <td>paid</td>
+                                <td>paid</td>
+                                <td>يدفع</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">think</td>
+                                <td>thought</td>
+                                <td>thought</td>
+                                <td>يفكر</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">say</td>
+                                <td>said</td>
+                                <td>said</td>
+                                <td>يقول</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">come</td>
+                                <td>came</td>
+                                <td>come</td>
+                                <td>يجي</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>🎯 الوحدة الثانية - Lesson 1 (Helping the Community)</h3>
+                    <table class="verb-table">
+                        <thead>
+                            <tr>
+                                <th>الفعل (المصدر)</th>
+                                <th>الماضي</th>
+                                <th>التصريف الثالث</th>
+                                <th>معناه بالعامية</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="highlight">feed</td>
+                                <td>fed</td>
+                                <td>fed</td>
+                                <td>يطعم / ياكل حاجة</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">feel</td>
+                                <td>felt</td>
+                                <td>felt</td>
+                                <td>يحس</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">give</td>
+                                <td>gave</td>
+                                <td>given</td>
+                                <td>يدي</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">make</td>
+                                <td>made</td>
+                                <td>made</td>
+                                <td>يعمل / يصنع</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">do</td>
+                                <td>did</td>
+                                <td>done</td>
+                                <td>يعمل</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>🎯 الوحدة الثانية - Lesson 2 (Community Problems)</h3>
+                    <table class="verb-table">
+                        <thead>
+                            <tr>
+                                <th>الفعل (المصدر)</th>
+                                <th>الماضي</th>
+                                <th>التصريف الثالث</th>
+                                <th>معناه بالعامية</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="highlight">know</td>
+                                <td>knew</td>
+                                <td>known</td>
+                                <td>يعرف</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">put</td>
+                                <td>put</td>
+                                <td>put</td>
+                                <td>يحط / يضع</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">throw</td>
+                                <td>threw</td>
+                                <td>thrown</td>
+                                <td>يرمي</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">think</td>
+                                <td>thought</td>
+                                <td>thought</td>
+                                <td>يفكر</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>🎯 الوحدة الثانية - Lesson 3 (My Culture)</h3>
+                    <table class="verb-table">
+                        <thead>
+                            <tr>
+                                <th>الفعل (المصدر)</th>
+                                <th>الماضي</th>
+                                <th>التصريف الثالث</th>
+                                <th>معناه بالعامية</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="highlight">grow</td>
+                                <td>grew</td>
+                                <td>grown</td>
+                                <td>يزرع</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">weave</td>
+                                <td>wove</td>
+                                <td>woven</td>
+                                <td>ينسج</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">wear</td>
+                                <td>wore</td>
+                                <td>worn</td>
+                                <td>يلبس</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">sing</td>
+                                <td>sang</td>
+                                <td>sung</td>
+                                <td>يغني</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>🎯 الوحدة الثانية - Lesson 4 (Diary Entry)</h3>
+                    <table class="verb-table">
+                        <thead>
+                            <tr>
+                                <th>الفعل (المصدر)</th>
+                                <th>الماضي</th>
+                                <th>التصريف الثالث</th>
+                                <th>معناه بالعامية</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="highlight">tell</td>
+                                <td>told</td>
+                                <td>told</td>
+                                <td>يحكي / يقول</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">sell</td>
+                                <td>sold</td>
+                                <td>sold</td>
+                                <td>يبيع</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">say</td>
+                                <td>said</td>
+                                <td>said</td>
+                                <td>يقول</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">know</td>
+                                <td>knew</td>
+                                <td>known</td>
+                                <td>يعرف</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">stand</td>
+                                <td>stood</td>
+                                <td>stood</td>
+                                <td>يقف / يقوم</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Pronunciation -->
+            <div class="grammar-content" id="grammar-pronunciation">
+                <div class="grammar-box">
+                    <h2>📌 Pronunciation - النطق</h2>
+                    
+                    <h3>🔊 Short Vowels vs Long Vowels (الحروف المتحركة القصيرة والطويلة)</h3>
+                    <table class="verb-table">
+                        <thead>
+                            <tr>
+                                <th>النوع</th>
+                                <th>الوصف</th>
+                                <th>أمثلة</th>
+                                <th>النطق</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="highlight">Short</td>
+                                <td>سريعة وخفيفة</td>
+                                <td>hat, bed, sit, hot, cup</td>
+                                <td>/æ/, /e/, /ɪ/, /ɒ/, /ʌ/</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">Long</td>
+                                <td>طويلة زي اسم الحرف</td>
+                                <td>plate, feed, bike, home, flute</td>
+                                <td>/eɪ/, /iː/, /aɪ/, /əʊ/, /uː/</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>🔊 /f/ vs /v/ (الصوت المهموس vs المجهور)</h3>
+                    <table class="verb-table">
+                        <thead>
+                            <tr>
+                                <th>الصوت</th>
+                                <th>النوع</th>
+                                <th>إزاي بننطقه</th>
+                                <th>أمثلة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="highlight">/f/</td>
+                                <td>مهموس (voiceless)</td>
+                                <td>الحبال الصوتية ما بتهتزش</td>
+                                <td>Fish, Frog, Forest, Flag, Factory</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight">/v/</td>
+                                <td>مجهور (voiced)</td>
+                                <td>الحبال الصوتية بتهتز</td>
+                                <td>Van, Violin, View, Vest, Seven</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h4>💡 طريقة التمييز: حط إيدك على حنجرتك وقول "fish" (مش هتحس بحركة) وبعدين "van" (هتحس بالاهتزاز!)</h4>
+                </div>
+            </div>
+            
+            <button class="btn" onclick="backToStart()">🔙 رجوع</button>
+        </div>
+        
+        <!-- Quiz Section -->
+        <div class="quiz-section" id="quizSection">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div id="quizContent"></div>
+        </div>
+        
+        <!-- Result Card -->
+        <div class="result-card" id="resultCard">
+            <h2 style="color: #667eea; margin-bottom: 20px;">🎉 خلصنا!</h2>
+            <div class="score-circle" id="scoreCircle">0</div>
+            <div class="feedback" id="feedback"></div>
+            <button class="btn" onclick="backToStart()">🔙 العب تاني</button>
+        </div>
+        
+    </div>
+
+    <script>
+        // Timer
+        let seconds = 0;
+        let timerInterval;
+        
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                seconds++;
+                const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+                const secs = (seconds % 60).toString().padStart(2, '0');
+                document.getElementById('timer').textContent = `⏱️ ${mins}:${secs}`;
+            }, 1000);
+        }
+        
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+        
+        // Navigation
+        function hideAll() {
+            document.querySelectorAll('.quiz-section, .start-screen, .result-card').forEach(el => {
+                el.classList.remove('active');
+                el.style.display = 'none';
+            });
+        }
+        
+        function showVocabMode() {
+            hideAll();
+            document.getElementById('vocabMode').style.display = 'block';
+            document.getElementById('vocabMode').classList.add('active');
+            showVocabTab('unit1');
+        }
+        
+        function showGrammarMode() {
+            hideAll();
+            document.getElementById('grammarMode').style.display = 'block';
+            document.getElementById('grammarMode').classList.add('active');
+        }
+        
+        function backToStart() {
+            hideAll();
+            document.getElementById('startScreen').style.display = 'block';
+            stopTimer();
+            seconds = 0;
+            document.getElementById('timer').textContent = '⏱️ 00:00';
+        }
+        
+        function startQuiz() {
+            hideAll();
+            document.getElementById('quizSection').style.display = 'block';
+            document.getElementById('quizSection').classList.add('active');
+            startTimer();
+            // Quiz logic here
+        }
+        
+        // Grammar Tabs
+        function showGrammarTab(tabName) {
+            document.querySelectorAll('.grammar-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.querySelectorAll('.grammar-nav-btn').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            document.getElementById('grammar-' + tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        // Vocabulary Data - بالعربي الفصحى والعامية
+        const vocabData = {
+            unit1: [
+                { emoji: '👅', word: 'Taste', fusha: 'يتذوق', amiya: 'يدوق / يشمط' },
+                { emoji: '👃', word: 'Smell', fusha: 'يشم', amiya: 'يشم / يشم ريحة' },
+                { emoji: '👁️', word: 'See', fusha: 'يرى', amiya: 'يشوف / يبص' },
+                { emoji: '✋', word: 'Touch', fusha: 'يلمس', amiya: 'يلمس / يدوس' },
+                { emoji: '👂', word: 'Hear', fusha: 'يسمع', amiya: 'يسمع / يسمع كلام' },
+                { emoji: '🌸', word: 'Flowers', fusha: 'أزهار', amiya: 'ورد / زهور' },
+                { emoji: '🦋', word: 'Butterflies', fusha: 'فراشات', amiya: 'فراشات / دعسوقيات' },
+                { emoji: '❓', word: 'Question', fusha: 'سؤال', amiya: 'سؤال / استفسار' },
+                { emoji: '🔥', word: 'Fire', fusha: 'نار', amiya: 'نار / حريق' },
+                { emoji: '🌍', word: 'World', fusha: 'العالم', amiya: 'الدنيا / العالم' },
+                { emoji: '🍎', word: 'Healthy', fusha: 'صحي', amiya: 'صحي / كويس للجسم' },
+                { emoji: '💪', word: 'Strong', fusha: 'قوي', amiya: 'قوي / فحل' },
+                { emoji: '🍞', word: 'Bread', fusha: 'خبز', amiya: 'عيش / خبز' },
+                { emoji: '🍬', word: 'Sweets', fusha: 'حلوى', amiya: 'حلويات / سكاكر' },
+                { emoji: '🍊', word: 'Fruits', fusha: 'فاكهة', amiya: 'فاكهة / خضار حلو' }
+            ],
+            unit2: [
+                { emoji: '🗑️', word: 'Collect', fusha: 'يجمع', amiya: 'يجمع / يلم' },
+                { emoji: '🌱', word: 'Plant', fusha: 'يزرع', amiya: 'يزرع / يغرس' },
+                { emoji: '🧹', word: 'Clean', fusha: 'ينظف', amiya: 'ينظف / يكنس' },
+                { emoji: '🤝', word: 'Volunteer', fusha: 'يتطوع', amiya: 'يتطوع / يشتغل بلاش' },
+                { emoji: '🐕', word: 'Feed', fusha: 'يطعم', amiya: 'ياكل حاجة / يطعم' },
+                { emoji: '🏘️', word: 'Community', fusha: 'مجتمع', amiya: 'الناس / الجيران / المنطقة' },
+                { emoji: '🚮', word: 'Trash', fusha: 'قمامة', amiya: 'زبالة / قمامة' },
+                { emoji: '🏠', word: 'Neighbors', fusha: 'جيران', amiya: 'جيران / اللي ساكنين جنبنا' },
+                { emoji: '👕', word: 'Clothes', fusha: 'ملابس', amiya: 'هدوم / لبس' },
+                { emoji: '🆘', word: 'Need', fusha: 'يحتاج', amiya: 'يحتاج / محتاج' },
+                { emoji: '🚗', word: 'Traffic', fusha: 'مرور', amiya: 'زحمة / مرور' },
+                { emoji: '🛣️', word: 'Street', fusha: 'شارع', amiya: 'شارع / زنقة' },
+                { emoji: '🛤️', word: 'Road', fusha: 'طريق', amiya: 'طريق / طرق' },
+                { emoji: '🗑️', word: 'Trash', fusha: 'قمامة', amiya: 'زبالة' },
+                { emoji: '💡', word: 'Problems', fusha: 'مشاكل', amiya: 'مشاكل / ورط' },
+                { emoji: '✅', word: 'Solutions', fusha: 'حلول', amiya: 'حلول / فيه طريقة' }
+            ],
+            unit2l3: [
+                { emoji: '👗', word: 'Outfits', fusha: 'أزياء', amiya: 'ليبس / هدوم شيك' },
+                { emoji: '🌾', word: 'Rice', fusha: 'أرز', amiya: 'رز / أرز' },
+                { emoji: '🌸', word: 'Cotton', fusha: 'قطن', amiya: 'قطن / قطم' },
+                { emoji: '🎋', word: 'Sugar cane', fusha: 'قصب السكر', amiya: 'قصب / قصب السكر' },
+                { emoji: '🏭', word: 'Factory', fusha: 'مصنع', amiya: 'مصنع / معمل' },
+                { emoji: '🎉', word: 'Traditions', fusha: 'تقاليد', amiya: 'عادات / تقاليد' },
+                { emoji: '🎊', word: 'Festivals', fusha: 'مهرجانات', amiya: 'احتفالات / فرح' },
+                { emoji: '🎨', word: 'Colorful', fusha: 'ملون', amiya: 'ملون / الوان كتير' },
+                { emoji: '🏺', word: 'Pottery', fusha: 'فخار', amiya: 'فخار / طين محروق' },
+                { emoji: '🧶', word: 'Weave', fusha: 'ينسج', amiya: 'ينسج / يشتغل سجاد' },
+                { emoji: '🎭', word: 'Crafts', fusha: 'حرف يدوية', amiya: 'شغل إيد / حاجات يدوية' },
+                { emoji: '🎵', word: 'Traditional songs', fusha: 'أغاني تقليدية', amiya: 'أغاني بلدي / تراث' }
+            ],
+            unit2l4: [
+                { emoji: '🏘️', word: 'Neighborhood', fusha: 'حي', amiya: 'المنطقة / الحتة اللي ساكن فيها' },
+                { emoji: '🍎', word: 'Fruits', fusha: 'فاكهة', amiya: 'فاكهة' },
+                { emoji: '🥕', word: 'Vegetables', fusha: 'خضروات', amiya: 'خضار / بقوليات' },
+                { emoji: '🏪', word: 'Stalls', fusha: 'أكشاك', amiya: 'كشك / حوانيت' },
+                { emoji: '🚉', word: 'Station', fusha: 'محطة', amiya: 'محطة / موقف' },
+                { emoji: '📸', word: 'Photos', fusha: 'صور', amiya: 'صور / صور فوتوغرافية' },
+                { emoji: '🏛️', word: 'History', fusha: 'تاريخ', amiya: 'تاريخ / أيام زمان' },
+                { emoji: '🏗️', word: 'Buildings', fusha: 'مباني', amiya: 'عمارات / بيوت عالية' },
+                { emoji: '🌳', word: 'Gardens', fusha: 'حدائق', amiya: 'جنينة / بستان' },
+                { emoji: '👶', word: 'Children', fusha: 'أطفال', amiya: 'عيال / ولاد' },
+                { emoji: '👥', word: 'Everyone', fusha: 'الجميع', amiya: 'كل الناس / الكل' },
+                { emoji: '🤝', word: 'Together', fusha: 'معاً', amiya: 'مع بعض / سوا' }
+            ]
+        };
+        
+        function showVocabTab(unit) {
+            document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const data = vocabData[unit] || [];
+            let html = '<div class="vocab-grid">';
+            
+            data.forEach(item => {
+                html += `
+                    <div class="vocab-card">
+                        <div class="emoji">${item.emoji}</div>
+                        <div class="english">${item.word}</div>
+                        <div class="fusha">📖 ${item.fusha}</div>
+                        <div class="amiya">🗣️ ${item.amiya}</div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            document.getElementById('vocabContent').innerHTML = html;
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Any initialization code
+        });
+    </script>
+  </body>
+</html>
